@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dheeru Yadav — websites</title>
+<meta name="description" content="Seven websites built by Dheeru Yadav: 3D sites, a creature game, a music app and learning apps for kids.">
+<meta property="og:title" content="Dheeru Yadav — websites">
+<meta property="og:description" content="Seven websites: 3D sites, a creature game, a music app and learning apps for kids. Tap one to open it.">
+<meta property="og:image" content="https://dheeru02yadav.github.io/shots/blackbull.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e6ebf1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1d24'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='%23e6ebf1'%3EDY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fog: #e6ebf1;
+    --ink: #1b1d24;
+    --muted: #5a6170;
+    --line: #c9d0da;
+    --gap: clamp(12px, 1.6vw, 20px);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fog);
+    color: var(--ink);
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+
+  /* Hero: the name is the one loud thing on the page */
+  header { padding: clamp(36px, 8vw, 96px) 0 clamp(28px, 5vw, 56px); }
+  .name {
+    margin: 0;
+    font-size: clamp(64px, 15.5vw, 212px);
+    font-weight: 800;
+    font-variation-settings: "wdth" 75, "opsz" 96;
+    line-height: .84;
+    letter-spacing: -.012em;
+  }
+  .name span { display: block; }
+  .name span + span { padding-left: .62em; }
+  .intro {
+    display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; justify-content: space-between;
+    margin-top: clamp(20px, 3vw, 36px);
+  }
+  .intro p { margin: 0; max-width: 34em; font-size: clamp(18px, 2vw, 22px); line-height: 1.4; }
+  .intro .count { color: var(--muted); font-size: 16px; }
+  .swatches { display: inline-flex; gap: 4px; vertical-align: middle; margin-right: 10px; }
+  .swatches i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+
+  /* Sites */
+  main { padding-bottom: clamp(40px, 6vw, 80px); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .site {
+    --bg: #fff; --fg: var(--ink); --sub: rgba(0,0,0,.62);
+    grid-column: span 2;
+    display: flex; flex-direction: column;
+    background: var(--bg); color: var(--fg);
+    border-radius: 22px; overflow: hidden;
+    text-decoration: none;
+    outline-offset: 4px;
+  }
+  .site.phone { grid-column: span 1; min-width: 0; }
+  .site.phone .info { grid-template-columns: 1fr; }
+  .site.phone .kind, .site.phone .open { grid-column: 1; grid-row: auto; justify-self: start; }
+  .site.phone .kind { order: -1; }
+  .site.phone .open { margin-top: 12px; }
+  .shot { position: relative; flex: 1; min-height: 0; aspect-ratio: 16 / 10; margin: 10px 10px 0; border-radius: 14px; overflow: hidden; background: rgba(0,0,0,.08); }
+  .site.phone .shot { aspect-ratio: auto; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .site:hover .shot img, .site:focus-visible .shot img { transform: scale(1.035); }
+  .site:focus-visible { outline: 3px solid var(--ink); }
+  .info { padding: 16px 18px 18px; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: end; }
+  .info h2 { margin: 0; font-size: clamp(24px, 2.4vw, 30px); font-weight: 750; font-variation-settings: "wdth" 85; line-height: 1.05; letter-spacing: -.01em; }
+  .info p { margin: 4px 0 0; color: var(--sub); font-size: 16px; line-height: 1.4; grid-column: 1; max-width: 36em; }
+  .kind { grid-row: 1; grid-column: 2; font-size: 14px; color: var(--sub); white-space: nowrap; }
+  .open { grid-column: 2; grid-row: 2; align-self: end; font-size: 15px; font-weight: 600; white-space: nowrap; padding: 7px 14px; border-radius: 999px; background: var(--fg); color: var(--bg); }
+
+  /* Each card wears its own site's colours */
+  .blackbull     { --bg: #0b2b78; --fg: #f2f6ff; --sub: #a9bdf0; }
+  .creatureverse { --bg: #bfe3f7; --fg: #20304a; --sub: #44607e; }
+  .infinity      { --bg: #ffe08a; --fg: #2c2614; --sub: #6b5a2a; }
+  .nexus         { --bg: #1d1846; --fg: #e9e6ff; --sub: #a9a3d9; }
+  .veggieverse   { --bg: #ffe0d1; --fg: #5a1d12; --sub: #8f4b3b; }
+  .motion        { --bg: #ffd400; --fg: #141414; --sub: #4b3f00; }
+  .little        { --bg: #f4e3c9; --fg: #4a3122; --sub: #7d5e49; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer a { color: var(--ink); text-underline-offset: 3px; }
+
+  /* Entrance: one orchestrated moment, the name settling in */
+  @media (prefers-reduced-motion: no-preference) {
+    .name span { animation: rise .9s cubic-bezier(.2,.75,.2,1) both; }
+    .name span + span { animation-delay: .08s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(.18em); } }
+  }
+  @media (prefers-reduced-motion: reduce) { .shot img { transition: none; } }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .site { grid-column: span 2; }
+    .site.phone { grid-column: span 1; }
+    .site.phone .shot { aspect-ratio: 4 / 5; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .site, .site.phone { grid-column: span 1; }
+    .site.phone .shot { aspect-ratio: 4 / 3; }
+    .name { font-size: 25vw; }
+    .name span + span { padding-left: .4em; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 class="name"><span>Dheeru</span><span>Yadav</span></h1>
+      <div class="intro">
+        <p>I'm a BCA first-year student and I build websites that move: 3D worlds, a creature game, a music app and learning apps for kids. Tap any of them to open it.</p>
+        <span class="count"><span class="swatches" aria-hidden="true"><i style="background:#0b2b78"></i><i style="background:#bfe3f7"></i><i style="background:#ffe08a"></i><i style="background:#1d1846"></i><i style="background:#ffd0bb"></i><i style="background:#ffd400"></i><i style="background:#e9cfa6"></i></span>7 websites</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid">
+        <a class="site blackbull" href="/blackbull/">
+          <div class="shot"><img src="shots/blackbull.webp" alt="BLACKBULL: a blue energy-drink can next to its flavour card" width="1280" height="800"></div>
+          <div class="info"><h2>BLACKBULL</h2><span class="kind">3D website</span><p>An energy-drink site. Scroll and the can spins through 25 flavours and 8 bottle and can shapes.</p><span class="open">Open</span></div>
+        </a>
+        <a class="site phone creatureverse" href="/creatureverse/">
+          <div class="shot"><img src="shots/creatureverse.webp" alt="CREATUREVERSE: six baby creatures on floating islands" width="430" height="800" loading="lazy"></div>
+          <div class="info"><h2>CREATUREVERSE</h2><span class="kind">Game</span><p>Adopt a magical creature, then feed it, play with it and watch it evolve.</p><span class="open">Play</span></div>
+        </a>
+        <a class="site phone infinity" href="/infinity-music/">
+          <div class="shot"><img src="shots/infinity-music.webp" alt="INFINITY: a record player welcome screen" width="430" height="800" loading="lazy"></div>
+          <div class="info"><h2>INFINITY</h2><span class="kind">Music app</span><p>Endless instrumental music, made live on your phone. Swipe for a new track.</p><span class="open">Listen</span></div>
+        </a>
+        <a class="site nexus" href="/nexus/">
+          <div class="shot"><img src="shots/nexus.webp" alt="NEXUS: floating islands and glowing portals in space" width="1280" height="800" loading="lazy"></div>
+          <div class="info"><h2>NEXUS</h2><span class="kind">3D world</span><p>A universe of floating islands with four hidden realms to step into.</p><span class="open">Open</span></div>
+        </a>
+        <a class="site veggieverse" href="/veggieverse/">
+          <div class="shot"><img src="shots/veggieverse.webp" alt="VEGGIEVERSE: a waving cartoon tomato and carrot" width="1280" height="800" loading="lazy"></div>
+          <div class="info"><h2>VEGGIEVERSE</h2><span class="kind">3D for kids</span><p>Meet talking 3D vegetables and learn what makes each one good for you.</p><span class="open">Open</span></div>
+        </a>
+        <a class="site motion" href="/motion-lab/">
+          <div class="shot"><img src="shots/motion-lab.webp" alt="Motion Lab: a fluffy black bunny called Bun" width="1280" height="800" loading="lazy"></div>
+          <div class="info"><h2>Motion Lab</h2><span class="kind">3D pets</span><p>Four furry 3D pets to poke, play with and get to know.</p><span class="open">Open</span></div>
+        </a>
+        <a class="site little" href="/little-world/">
+          <div class="shot"><img src="shots/little-world.webp" alt="LITTLE WORLD: Ellie the elephant and a language picker" width="1280" height="800" loading="lazy"></div>
+          <div class="info"><h2>LITTLE WORLD</h2><span class="kind">Kids app</span><p>Ellie the elephant teaches children aged 3 to 8, in Hindi, English and many more languages.</p><span class="open">Open</span></div>
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      <span>Made by Dheeru Yadav, 2026</span>
+      <a href="https://github.com/dheeru02yadav">See the code on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
